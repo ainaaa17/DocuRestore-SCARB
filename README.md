@@ -201,14 +201,19 @@ requirements-lock.txt          # Development dependency snapshot
 - OCR confidence is not equivalent to transcription accuracy.
 - Gemini output may contain errors and depends on external service availability.
 
+
 ## Contributors
 
-CSC649 group members — replace the placeholders before submission:
+This project was developed as part of the CSC649
+group project at Universiti Teknologi MARA (UiTM).
 
-- Member 1: [Name / Student ID]
-- Member 2: [Name / Student ID]
-- Member 3: [Name / Student ID]
-- Member 4: [Name / Student ID]
+| Name | Student ID |
+|---|---|
+| NURUL AINA FARISHA BINTI YUSOF | 2024694508 |
+| NUR AISHA BINTI NORALIMIN | 2024800846 |
+| NUR LIYANA DHAMIRAH BINTI AMINUDDIN | 2024804414 |
+| AINA ELYSSA BINTI SHAFARI | 2024699416 |
+
 
 ## Acknowledgements and references
 
