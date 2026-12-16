@@ -8,9 +8,7 @@ from docurestore.benchmark_data import (
     METHOD_COLOURS,
     safe_load_dataset,
     get_graph_path,
-    get_visual_path,
     get_headline_statistics,
-    get_benchmark_availability,
     compare_methods,
     dataframe_to_csv_bytes,
 )
@@ -882,23 +880,6 @@ def render_overall():
             "overall_time"
         )
 
-    with st.expander(
-        "View Individual Image Results"
-    ):
-
-        details = load_data(
-            "overall_details"
-        )
-
-        show_table(details)
-
-        download_table(
-            details,
-            "benchmark_details.csv",
-            "Download Individual Results CSV",
-        )
-
-
 # ==========================================================
 # TAB 2: GRAPHICAL PRESERVATION
 # ==========================================================
@@ -1093,39 +1074,6 @@ def render_graphical():
             "roi_fsenet"
         )
 
-    with st.expander(
-        "View Individual Graphical Regions"
-    ):
-
-        details = load_data(
-            "roi_details"
-        )
-
-        show_table(details)
-
-        download_table(
-            details,
-            "graphical_roi_details.csv",
-            "Download Individual ROI Results",
-        )
-
-        manifest = load_data(
-            "roi_manifest"
-        )
-
-        st.subheader(
-            "ROI Annotation Manifest"
-        )
-
-        show_table(manifest)
-
-        download_table(
-            manifest,
-            "graphics_roi_manifest.csv",
-            "Download ROI Annotations",
-        )
-
-
 # ==========================================================
 # TAB 3: OCR PERFORMANCE
 # ==========================================================
@@ -1267,23 +1215,6 @@ def render_ocr():
             "ocr_improvement",
             "ocr_paired",
         )
-
-    with st.expander(
-        "View Individual OCR Results"
-    ):
-
-        details = load_data(
-            "ocr_details"
-        )
-
-        show_table(details)
-
-        download_table(
-            details,
-            "extended_ocr_details.csv",
-            "Download Individual OCR Results",
-        )
-
 
 # ==========================================================
 # TAB 4: ABLATION STUDY
@@ -1715,130 +1646,8 @@ def render_robustness():
 # ==========================================================
 
 def render_visual():
-
-    st.header(
-        "Visual Restoration Comparison"
-    )
-
-    st.write(
-        "Inspect representative examples to understand "
-        "where SCARB succeeds and where it struggles."
-    )
-
-    cases = {
-        "Best Case": {
-            "key": "best_case",
-            "filename": "13602.png",
-            "description": (
-                "SCARB retains important pie-chart "
-                "intensity that other classical methods "
-                "partially remove."
-            ),
-        },
-
-        "Worst Case": {
-            "key": "worst_case",
-            "filename": "14000.png",
-            "description": (
-                "SCARB produces higher RMSE than "
-                "standard rolling-ball. Excessive "
-                "protection may retain unwanted shadows."
-            ),
-        },
-
-        "Typical Case": {
-            "key": "typical_case",
-            "filename": "13502.png",
-            "description": (
-                "SCARB produces results close to "
-                "standard rolling-ball, while "
-                "morphological correction performs "
-                "better in full-image metrics."
-            ),
-        },
-
-        "Highest Graphics Coverage": {
-            "key": "graphics_case",
-            "filename": "14056.png",
-            "description": (
-                "Illustrates that higher detected "
-                "graphics coverage does not guarantee "
-                "better restoration performance."
-            ),
-        },
-    }
-
-    selected = st.selectbox(
-        "Select visual comparison case",
-        list(cases.keys()),
-        key="benchmark_visual_case",
-    )
-
-    case = cases[selected]
-
-    st.subheader(selected)
-
-    st.caption(
-        f"Document: {case['filename']}"
-    )
-
-    st.write(
-        case["description"]
-    )
-
-    path = get_visual_path(
-        case["key"]
-    )
-
-    if path is None:
-
-        st.warning(
-            "Visual comparison image unavailable."
-        )
-
-    else:
-
-        st.image(
-            str(path),
-            width="stretch",
-        )
-
-        with open(path, "rb") as file:
-
-            st.download_button(
-                "Download Visual Comparison",
-                data=file.read(),
-                file_name=path.name,
-                mime="image/png",
-                key=(
-                    f"benchmark_visual_"
-                    f"{case['key']}"
-                ),
-                width="stretch",
-            )
-
-    st.caption(
-        "These visual cases compare the classical "
-        "restoration methods. The original and reference "
-        "may be displayed in colour, while restored "
-        "outputs and evaluation metrics use grayscale."
-    )
-
-    with st.expander(
-        "View Selected Case Manifest"
-    ):
-
-        manifest = load_data(
-            "visual_cases"
-        )
-
-        show_table(manifest)
-
-        download_table(
-            manifest,
-            "selected_cases.csv",
-            "Download Visual Case Manifest",
-        )
+    st.header("Visual Restoration Comparison")
+    st.info("Dataset document examples are retained in the private research materials. Public visitors can upload their own documents in Restore Document.")
 
 
 # ==========================================================
@@ -2039,65 +1848,6 @@ def render_findings():
     )
 
     st.divider()
-
-    st.subheader(
-        "Research Data Availability"
-    )
-
-    availability = get_benchmark_availability()
-
-    first, second, third = st.columns(3)
-
-    with first:
-
-        st.metric(
-            "Registered Files",
-            availability["total_files"],
-            border=True,
-        )
-
-    with second:
-
-        st.metric(
-            "Available Files",
-            availability["available_files"],
-            border=True,
-        )
-
-    with third:
-
-        st.metric(
-            "Missing Files",
-            availability["missing_files"],
-            border=True,
-        )
-
-    if availability["all_available"]:
-
-        st.success(
-            "All registered experimental files "
-            "are available."
-        )
-
-    else:
-
-        st.warning(
-            "Some experimental files are missing."
-        )
-
-    with st.expander(
-        "View Research File Inventory"
-    ):
-
-        show_table(
-            availability["details"]
-        )
-
-        download_table(
-            availability["details"],
-            "research_file_inventory.csv",
-            "Download Research File Inventory",
-        )
 
     st.subheader(
         "Research Conclusion"

@@ -192,85 +192,86 @@ def render():
 
     st.divider()
 
-    st.subheader("Research at a Glance")
+    with st.expander("Research statistics and highlights"):
+        st.subheader("Research at a Glance")
 
-    col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric(
-        "Restoration Methods",
-        "4"
-    )
-
-    col2.metric(
-        "Clean Test Images",
-        "37"
-    )
-
-    col3.metric(
-        "Evaluated Approaches",
-        "6"
-    )
-
-    col4.metric(
-        "Graphical Regions",
-        "11"
-    )
-
-    st.caption(
-        "Research statistics from the project's "
-        "dataset and experimental evaluations."
-    )
-
-    # ==========================================
-    # RESEARCH HIGHLIGHTS
-    # ==========================================
-
-    st.divider()
-
-    st.subheader("SCARB Research Highlights")
-
-    r1, r2, r3 = st.columns(3)
-
-    r1.metric(
-        "Lower Full-image Error",
-        "7.35%",
-        help=(
-            "Relative reduction compared with "
-            "standard rolling-ball on the "
-            "37-image cleaned test subset."
+        col1.metric(
+            "Restoration Methods",
+            "4"
         )
-    )
 
-    r2.metric(
-        "Lower Graphical Error",
-        "33.27%",
-        help=(
-            "Relative reduction compared with "
-            "rolling-ball using graphical "
-            "content-group aggregation."
+        col2.metric(
+            "Clean Test Images",
+            "37"
         )
-    )
 
-    r3.metric(
-        "Lower OCR Error",
-        "34.98%",
-        help=(
-            "Relative mean CER reduction "
-            "compared with FSENet across "
-            "eight evaluated documents."
+        col3.metric(
+            "Evaluated Approaches",
+            "6"
         )
-    )
 
-    st.caption(
-        "These percentages represent different "
-        "experimental evaluations and baselines. "
-        "They are not guaranteed improvements "
-        "for every uploaded document."
-    )
+        col4.metric(
+            "Graphical Regions",
+            "11"
+        )
 
-    st.info(
-        "SCARB is a training-free classical "
-        "restoration method. FSENet is included "
-        "as an external deep-learning benchmark, "
-        "not as part of the proposed algorithm."
-    )
+        st.caption(
+            "Research statistics from the project's "
+            "dataset and experimental evaluations."
+        )
+
+        # ==========================================
+        # RESEARCH HIGHLIGHTS
+        # ==========================================
+
+        st.divider()
+
+        st.subheader("SCARB Research Highlights")
+
+        r1, r2, r3 = st.columns(3)
+
+        r1.metric(
+            "Lower Full-image Error",
+            "7.35%",
+            help=(
+                "Relative reduction compared with "
+                "standard rolling-ball on the "
+                "37-image cleaned test subset."
+            )
+        )
+
+        r2.metric(
+            "Lower Graphical Error",
+            "33.27%",
+            help=(
+                "Relative reduction compared with "
+                "rolling-ball using graphical "
+                "content-group aggregation."
+            )
+        )
+
+        r3.metric(
+            "Lower OCR Error",
+            "34.98%",
+            help=(
+                "Relative mean CER reduction "
+                "compared with FSENet across "
+                "eight evaluated documents."
+            )
+        )
+
+        st.caption(
+            "These percentages represent different "
+            "experimental evaluations and baselines. "
+            "They are not guaranteed improvements "
+            "for every uploaded document."
+        )
+
+        st.info(
+            "SCARB is a training-free classical "
+            "restoration method. FSENet is included "
+            "as an external deep-learning benchmark, "
+            "not as part of the proposed algorithm."
+        )

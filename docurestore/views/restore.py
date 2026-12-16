@@ -345,7 +345,7 @@ def display_results(
             use_container_width=True
         )
 
-    c1, c2, c3 = st.columns(3)
+    c1, c2 = st.columns(2)
 
     c1.metric(
         "Processing Time",
@@ -355,11 +355,6 @@ def display_results(
     c2.metric(
         "Resolution",
         result["resolution"]
-    )
-
-    c3.metric(
-        "Soft Mask Coverage",
-        f'{result["graphics_coverage"]:.2f}%'
     )
 
     if quality is not None:
@@ -387,46 +382,48 @@ def display_results(
             )
         )
 
-    if result["method"] == "Proposed SCARB":
+    with st.expander("Advanced restoration details"):
+        st.metric("Soft Mask Coverage", f'{result["graphics_coverage"]:.2f}%')
+        if result["method"] == "Proposed SCARB":
 
-        show_mask = st.checkbox(
-            "Show graphical protection mask",
-            value=False,
-            key="restore_show_mask"
-        )
-
-        if show_mask:
-
-            st.subheader(
-                "Graphical Protection Mask"
+            show_mask = st.checkbox(
+                "Show graphical protection mask",
+                value=False,
+                key="restore_show_mask"
             )
 
-            mask = analysis["graphics_mask"]
+            if show_mask:
 
-            c1, c2 = st.columns(2)
-
-            with c1:
-
-                st.image(
-                    image,
-                    caption="Original document",
-                    use_container_width=True
+                st.subheader(
+                    "Graphical Protection Mask"
                 )
 
-            with c2:
+                mask = analysis["graphics_mask"]
 
-                st.image(
-                    mask_to_image(mask),
-                    caption="Detected protection regions",
-                    use_container_width=True
+                c1, c2 = st.columns(2)
+
+                with c1:
+
+                    st.image(
+                        image,
+                        caption="Original document",
+                        use_container_width=True
+                    )
+
+                with c2:
+
+                    st.image(
+                        mask_to_image(mask),
+                        caption="Detected protection regions",
+                        use_container_width=True
+                    )
+
+                st.info(
+                    "Brighter mask regions receive more "
+                    "protection from rolling-ball correction. "
+                    "Detected regions may include graphics, "
+                    "text, table lines or shadow boundaries."
                 )
-
-            st.info(
-                "Brighter mask regions receive more "
-                "protection from rolling-ball correction. "
-                "Detected regions may include graphics, "
-                "text, table lines or shadow boundaries."
-            )
 
     st.caption(
         "Restoration output is grayscale. "
@@ -569,12 +566,7 @@ def display_comparison(comparison, reference):
 
             st.caption("Higher is better.")
 
-    else:
 
-        st.info(
-            "Upload an aligned ground truth image "
-            "to calculate RMSE and SSIM."
-        )
 
     st.download_button(
         "Download Comparison CSV",
@@ -714,23 +706,20 @@ def render():
     # Upload
     # -----------------------------------------------------
 
-    c1, c2 = st.columns(2)
-
-    with c1:
-
-        uploaded_file = st.file_uploader(
-            "Upload Document",
-            type=["png", "jpg", "jpeg"],
-            key="restore_upload"
-        )
-
-    with c2:
-
-        reference_file = st.file_uploader(
-            "Upload Ground Truth (Optional)",
-            type=["png", "jpg", "jpeg"],
-            key="restore_reference"
-        )
+    uploaded_file = st.file_uploader(
+        "Upload Document", type=["png", "jpg", "jpeg"],
+        key="restore_upload"
+    )
+    advanced = st.checkbox("Enable advanced quality evaluation", value=False,
+                           key="restore_advanced")
+    reference_file = None
+    if advanced:
+        with st.expander("Reference image (optional)", expanded=True):
+            st.caption("Only needed for research metrics. Use an aligned, shadow-free image.")
+            reference_file = st.file_uploader(
+                "Upload Ground Truth", type=["png", "jpg", "jpeg"],
+                key="restore_reference"
+            )
 
     if uploaded_file is None:
 
@@ -837,7 +826,8 @@ def render():
 
     analysis = st.session_state.restore_analysis
 
-    display_analysis(analysis)
+    with st.expander("Advanced document analysis"):
+        display_analysis(analysis)
 
     st.divider()
 
@@ -892,7 +882,7 @@ def render():
 
     compare_all = st.checkbox(
         "Compare All Methods",
-        value=True,
+        value=False,
         key="restore_compare_all"
     )
 
@@ -1015,35 +1005,15 @@ def render():
 
     st.divider()
 
-    tab1, tab2, tab3 = st.tabs([
-        "Restoration Results",
-        "Method Comparison",
-        "Quality Evaluation"
-    ])
+    display_results(image, result, analysis, uploaded_file.name, quality)
 
-    with tab1:
+    if comparison is not None:
+        with st.expander("Method Comparison"):
+            display_comparison(comparison, reference)
 
-        display_results(
-            image,
-            result,
-            analysis,
-            uploaded_file.name,
-            quality
-        )
-
-    with tab2:
-
-        display_comparison(
-            comparison,
-            reference
-        )
-
-    with tab3:
-
-        display_quality(
-            reference,
-            quality
-        )
+    if advanced:
+        with st.expander("Quality Evaluation", expanded=quality is not None):
+            display_quality(reference, quality)
 
 
 # Alternative page entry points
