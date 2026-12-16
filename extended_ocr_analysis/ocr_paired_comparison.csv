@@ -1,0 +1,6 @@
+baseline,improved,unchanged,worse
+Original,6,0,2
+Uniform,6,0,2
+Rolling-ball,0,7,1
+Morphological,5,0,3
+FSENet,6,0,2

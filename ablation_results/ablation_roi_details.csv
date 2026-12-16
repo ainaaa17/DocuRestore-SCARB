@@ -1,0 +1,67 @@
+filename,content_group,roi_id,graphics_type,method,rmse,ssim
+13592.png,13592.png,1,photograph,A - Rolling-ball,29.694272841183274,0.7485940068375201
+13592.png,13592.png,2,photograph,A - Rolling-ball,54.95892380160172,0.508769021084871
+13592.png,13592.png,3,photograph,A - Rolling-ball,26.71334371950009,0.8526415248887036
+13592.png,13592.png,1,photograph,B - Without selective filters,29.694272841183274,0.7485940068375201
+13592.png,13592.png,2,photograph,B - Without selective filters,56.15327757393079,0.5008584952263505
+13592.png,13592.png,3,photograph,B - Without selective filters,11.232356818734221,0.9043436758050319
+13592.png,13592.png,1,photograph,C - Without thickness filtering,29.694272841183274,0.7485940068375201
+13592.png,13592.png,2,photograph,C - Without thickness filtering,54.95892380160172,0.508769021084871
+13592.png,13592.png,3,photograph,C - Without thickness filtering,11.232356818734221,0.9043436758050319
+13592.png,13592.png,1,photograph,D - Without shape filtering,29.694272841183274,0.7485940068375201
+13592.png,13592.png,2,photograph,D - Without shape filtering,54.95892380160172,0.508769021084871
+13592.png,13592.png,3,photograph,D - Without shape filtering,11.232356818734221,0.9043436758050319
+13592.png,13592.png,1,photograph,E - Without mask smoothing,29.694272841183274,0.7485940068375201
+13592.png,13592.png,2,photograph,E - Without mask smoothing,54.95892380160172,0.508769021084871
+13592.png,13592.png,3,photograph,E - Without mask smoothing,13.075095111295267,0.87429666868079
+13592.png,13592.png,1,photograph,F - Full SCARB,29.694272841183274,0.7485940068375201
+13592.png,13592.png,2,photograph,F - Full SCARB,54.95892380160172,0.508769021084871
+13592.png,13592.png,3,photograph,F - Full SCARB,11.232356818734221,0.9043436758050319
+13602.png,13602.png,1,pie_chart,A - Rolling-ball,72.14780283547171,0.7948641108338378
+13602.png,13602.png,1,pie_chart,B - Without selective filters,30.34234070996552,0.862589077443248
+13602.png,13602.png,1,pie_chart,C - Without thickness filtering,30.34234070996552,0.862589077443248
+13602.png,13602.png,1,pie_chart,D - Without shape filtering,30.34234070996552,0.862589077443248
+13602.png,13602.png,1,pie_chart,E - Without mask smoothing,30.51376130987914,0.8603003441162658
+13602.png,13602.png,1,pie_chart,F - Full SCARB,30.34234070996552,0.862589077443248
+13625.png,13625.png,1,photograph,A - Rolling-ball,30.468746156628036,0.7264332277299328
+13625.png,13625.png,2,photograph,A - Rolling-ball,21.571824769773947,0.901218426920653
+13625.png,13625.png,3,photograph,A - Rolling-ball,60.2058983361107,0.6763235488989632
+13625.png,13625.png,1,photograph,B - Without selective filters,30.63331368723785,0.7219557830381061
+13625.png,13625.png,2,photograph,B - Without selective filters,19.386898578163045,0.904798680939596
+13625.png,13625.png,3,photograph,B - Without selective filters,30.101681024283074,0.8009779997800682
+13625.png,13625.png,1,photograph,C - Without thickness filtering,30.63331368723785,0.7219557830381061
+13625.png,13625.png,2,photograph,C - Without thickness filtering,19.386898578163045,0.904798680939596
+13625.png,13625.png,3,photograph,C - Without thickness filtering,30.101681024283074,0.8009779997800682
+13625.png,13625.png,1,photograph,D - Without shape filtering,30.63331368723785,0.7219557830381061
+13625.png,13625.png,2,photograph,D - Without shape filtering,21.288677373365918,0.904542407194768
+13625.png,13625.png,3,photograph,D - Without shape filtering,30.101681024283074,0.8009779997800682
+13625.png,13625.png,1,photograph,E - Without mask smoothing,31.070168226086576,0.7157233639322684
+13625.png,13625.png,2,photograph,E - Without mask smoothing,21.30153408497916,0.9027083671512561
+13625.png,13625.png,3,photograph,E - Without mask smoothing,30.101472227121707,0.8009745497384317
+13625.png,13625.png,1,photograph,F - Full SCARB,30.63331368723785,0.7219557830381061
+13625.png,13625.png,2,photograph,F - Full SCARB,21.288677373365918,0.904542407194768
+13625.png,13625.png,3,photograph,F - Full SCARB,30.101681024283074,0.8009779997800682
+13880.png,13880.png,1,shaded_box,A - Rolling-ball,16.969056852632956,0.9448809834783638
+13880.png,13880.png,1,shaded_box,B - Without selective filters,16.94877965358139,0.9442418650199783
+13880.png,13880.png,1,shaded_box,C - Without thickness filtering,16.94877965358139,0.9442418650199783
+13880.png,13880.png,1,shaded_box,D - Without shape filtering,16.969056852632956,0.9448809834783638
+13880.png,13880.png,1,shaded_box,E - Without mask smoothing,16.969056852632956,0.9448809834783638
+13880.png,13880.png,1,shaded_box,F - Full SCARB,16.969056852632956,0.9448809834783638
+13957.png,learning_disabilities,1,shaded_box,A - Rolling-ball,26.70684921185216,0.916325617617296
+13957.png,learning_disabilities,1,shaded_box,B - Without selective filters,16.092123413898392,0.9274254058939602
+13957.png,learning_disabilities,1,shaded_box,C - Without thickness filtering,16.092123413898392,0.9274254058939602
+13957.png,learning_disabilities,1,shaded_box,D - Without shape filtering,16.092123413898392,0.9274254058939602
+13957.png,learning_disabilities,1,shaded_box,E - Without mask smoothing,16.136626073090454,0.9257646536186405
+13957.png,learning_disabilities,1,shaded_box,F - Full SCARB,16.092123413898392,0.9274254058939602
+13959.png,learning_disabilities,1,shaded_box,A - Rolling-ball,28.104235001078372,0.8720504639725069
+13959.png,learning_disabilities,1,shaded_box,B - Without selective filters,16.502191754147393,0.874715961906399
+13959.png,learning_disabilities,1,shaded_box,C - Without thickness filtering,16.502191754147393,0.874715961906399
+13959.png,learning_disabilities,1,shaded_box,D - Without shape filtering,16.502191754147393,0.874715961906399
+13959.png,learning_disabilities,1,shaded_box,E - Without mask smoothing,17.36432827972048,0.8753747908842063
+13959.png,learning_disabilities,1,shaded_box,F - Full SCARB,16.502191754147393,0.874715961906399
+13979.png,13979.png,1,shaded_box,A - Rolling-ball,13.656977946486576,0.9648749351538488
+13979.png,13979.png,1,shaded_box,B - Without selective filters,12.672957681871868,0.9616533274128549
+13979.png,13979.png,1,shaded_box,C - Without thickness filtering,12.672957681871868,0.9616533274128549
+13979.png,13979.png,1,shaded_box,D - Without shape filtering,13.656977946486576,0.9648749351538488
+13979.png,13979.png,1,shaded_box,E - Without mask smoothing,13.656977946486576,0.9648749351538488
+13979.png,13979.png,1,shaded_box,F - Full SCARB,13.656977946486576,0.9648749351538488

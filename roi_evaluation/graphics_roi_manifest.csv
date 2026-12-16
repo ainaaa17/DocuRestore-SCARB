@@ -1,0 +1,12 @@
+filename,roi_id,graphics_type,x1,y1,x2,y2
+13592.png,1,photograph,101,198,213,320
+13592.png,2,photograph,102,462,210,587
+13592.png,3,photograph,99,734,213,856
+13602.png,1,pie_chart,439,107,842,552
+13625.png,1,photograph,70,141,197,264
+13625.png,2,photograph,67,458,189,586
+13625.png,3,photograph,62,725,179,854
+13880.png,1,shaded_box,98,499,809,1141
+13957.png,1,shaded_box,102,173,847,558
+13959.png,1,shaded_box,98,165,802,544
+13979.png,1,shaded_box,98,142,812,880

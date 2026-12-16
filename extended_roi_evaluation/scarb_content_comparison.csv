@@ -1,0 +1,6 @@
+baseline,units,rmse_improvement_percent,mean_ssim_gain,rmse_improved,rmse_unchanged,rmse_worse,ssim_improved,ssim_unchanged,ssim_worse
+Original,6,67.9855049685212,0.09551560832693544,6,0,0,5,0,1
+Uniform,6,66.91930437839271,0.08387573786117834,6,0,0,5,0,1
+Rolling-ball,6,33.27392002173987,0.02209745068605225,4,2,0,4,2,0
+Morphological,6,48.16565523151553,0.010538433231951935,6,0,0,3,0,3
+FSENet,6,-6.571308926225612,-0.05502828677047361,3,0,3,1,0,5

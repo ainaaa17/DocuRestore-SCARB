@@ -1,0 +1,6 @@
+configuration,full_rmse_improvement,roi_rmse_improvement
+A - Rolling-ball,7.352935501841406,33.289089242239235
+B - Without selective filters,7.027091215833919,-0.916367049057856
+C - Without thickness filtering,4.850252466009021,-1.2141251462669638
+D - Without shape filtering,1.2829428430303456,0.0
+E - Without mask smoothing,0.4144457786923427,1.006702178955637

@@ -1,0 +1,89 @@
+
+# ==========================================
+# PRIVATE API KEYS AND SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials.json
+
+# ==========================================
+# PYTHON ENVIRONMENT
+# ==========================================
+
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# ==========================================
+# IDE AND OPERATING SYSTEM
+# ==========================================
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# DATASETS AND EXTERNAL MODELS
+# ==========================================
+
+/data/
+/external_benchmark/
+/fsenet_results/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+
+# ==========================================
+# GENERATED DOCUMENT IMAGES
+# ==========================================
+
+/expanded_corrected_images/
+/final_corrected_images/
+/shadow_stress_corrected_images/
+
+/ocr_evaluation/method_images/
+/ocr_evaluation/reference_images/
+/ocr_evaluation/reference_text/
+
+# ==========================================
+# TEMPORARY TEST OUTPUTS
+# ==========================================
+
+/ai_service_test_results/
+/export_test_results/
+/ocr_engine_test_results/
+
+blank_ocr_test.png
+
+# ==========================================
+# BACKUP FILES
+# ==========================================
+
+app_backup.py
+app_before_docurestore.py
+*_backup.py
+*_backup*.py
+*_before_*.py
+*.bak
+
+# ==========================================
+# LOGS AND TEMPORARY FILES
+# ==========================================
+
+*.log
+*.tmp
+*.zip
