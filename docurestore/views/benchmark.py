@@ -2159,7 +2159,6 @@ def render():
 
     st.caption(
         "DocuRestore Research Benchmark | "
-        "CSC649 Group Project | "
         "Classical Image Processing and "
         "Document Intelligence"
     )

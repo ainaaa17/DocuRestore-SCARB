@@ -145,7 +145,7 @@ def show_footer():
 
     st.html("""
         <div class="footer-text">
-            DocuRestore | CSC649 Group Project
+            DocuRestore | Version 1.0
             <br>
             Classical Image Processing and
             Document Intelligence

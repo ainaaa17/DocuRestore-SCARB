@@ -107,11 +107,11 @@ with st.sidebar:
 
     st.caption("APPLICATION STATUS")
 
-    st.info("Development prototype")
+    st.success("Ready to use")
 
     st.divider()
 
-    st.caption("CSC649 Group Project")
+    st.caption("DocuRestore v1.0")
 
 
 selected_page = st.session_state["navigation"]
