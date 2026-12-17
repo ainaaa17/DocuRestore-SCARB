@@ -36,8 +36,8 @@ def show_overview():
     st.subheader("What is DocuRestore?")
 
     st.write(
-        "DocuRestore is a document restoration prototype "
-        "developed for the CSC649 group project. It helps "
+        "DocuRestore is a document restoration application "
+        "based on the proposed SCARB method. It helps "
         "users restore documents affected by uneven lighting "
         "and unwanted shadows."
     )
@@ -48,9 +48,17 @@ def show_overview():
         "export and optional AI-assisted document understanding."
     )
 
+    st.write(
+        "In Restore Document, users can rotate images, crop "
+        "manually or detect and adjust page corners, choose "
+        "colour or grayscale output, and adjust restoration "
+        "strength. Gentle Lighting offers a separate option "
+        "for documents that need less aggressive correction."
+    )
+
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Restoration Methods", "4")
+    c1.metric("Research Restoration Methods", "4")
     c2.metric("Clean Test Images", "37")
     c3.metric("Evaluated Approaches", "6")
     c4.metric("Graphical Regions", "11")
@@ -157,8 +165,10 @@ def show_algorithm():
         (
             "08",
             "Restored Document",
-            "Produce the final grayscale document for "
-            "viewing, downloading or OCR extraction."
+            "Produce the grayscale SCARB result. The application "
+            "can optionally transfer the brightness correction to "
+            "the original colour image before viewing, downloading "
+            "or OCR extraction."
         )
     ]
 
@@ -189,7 +199,9 @@ def show_algorithm():
 
     st.caption(
         "The selected parameters are fixed for the "
-        "reported SCARB evaluation."
+        "reported SCARB evaluation. The application's restoration "
+        "strength control is separate from the algorithm's fixed "
+        "graphical protection strength."
     )
 
     with st.expander("View Technical Details"):
@@ -345,6 +357,12 @@ def show_methods():
         "available methods and choose the most suitable result."
     )
 
+    st.caption(
+        "The four research restoration methods are listed above. "
+        "Gentle Lighting and adjustable output settings are "
+        "additional application options, not new benchmarked methods."
+    )
+
 
 # ==========================================================
 # RESEARCH CONTRIBUTION
@@ -428,7 +446,17 @@ def show_research():
         "These findings are specific to the evaluated "
         "samples. Morphological correction achieved "
         "better overall full-image results, while FSENet "
-        "achieved better graphical content-group results."
+        "achieved better graphical content-group results. "
+        "Standard rolling-ball also achieved a slightly lower "
+        "mean character error rate than SCARB."
+    )
+
+    st.info(
+        "The reported benchmark uses the original grayscale "
+        "research configurations. Colour output, cropping, "
+        "rotation, adjustable restoration strength and Gentle "
+        "Lighting are additional application features and are "
+        "not included in these reported results."
     )
 
     st.button(
@@ -451,7 +479,8 @@ def show_architecture():
     st.write(
         "DocuRestore separates document restoration, "
         "text recognition and AI-assisted understanding "
-        "into different processing stages."
+        "into different processing stages. The optional crop "
+        "and rotation stage applies to single-document restoration."
     )
 
     st.graphviz_chart(
@@ -486,8 +515,16 @@ def show_architecture():
 
             input [label="Document Upload"];
 
+            prepare [
+                label="Optional Crop / Rotation"
+            ];
+
             restoration [
                 label="Classical Restoration Engine"
+            ];
+
+            finish [
+                label="Output Strength / Colour or Grayscale"
             ];
 
             output [
@@ -515,8 +552,10 @@ def show_architecture():
             ];
 
             user -> input;
-            input -> restoration;
-            restoration -> output;
+            input -> prepare;
+            prepare -> restoration;
+            restoration -> finish;
+            finish -> output;
             output -> export;
             output -> ocr;
             ocr -> text;
@@ -567,10 +606,12 @@ def show_limitations():
 
     limitations = [
         (
-            "Grayscale Restoration",
-            "The current restoration engine produces "
-            "grayscale images rather than preserving "
-            "the original document colours."
+            "Colour Output",
+            "The core research algorithm operates on grayscale "
+            "images. Optional colour reconstruction transfers "
+            "brightness correction to the original RGB image. "
+            "It may change colour intensity or introduce clipping "
+            "and does not guarantee exact colour preservation."
         ),
         (
             "Graphical Detection",
@@ -579,8 +620,21 @@ def show_limitations():
         ),
         (
             "Severe Shadows",
-            "Strong artificial shadows may be more "
-            "effectively corrected by other methods."
+            "Strong shadows may remain or require a different "
+            "restoration method."
+        ),
+        (
+            "Dense Text and Tables",
+            "Rolling-ball and SCARB may introduce halos near "
+            "dense text, table borders or shaded cells. A lower "
+            "restoration strength or another method may look better."
+        ),
+        (
+            "Automatic Cropping",
+            "Automatic page detection may miss boundaries or "
+            "select the wrong corners. Users should check the "
+            "preview and adjust the corners manually. Perspective "
+            "correction can also introduce slight resampling blur."
         ),
         (
             "Fixed Parameters",
@@ -626,7 +680,7 @@ def show_limitations():
 
     st.markdown(
         """
-        - Colour-preserving shadow correction
+        - Improved colour preservation and illumination correction
         - Improved graphical region detection
         - Resolution-adaptive restoration parameters
         - Larger real-world document evaluation
@@ -712,6 +766,5 @@ def render():
         )
 
     st.caption(
-        "DocuRestore | CSC649 Group Project | "
-        "Research and Development Prototype"
+        "DocuRestore | Classical Document Restoration"
     )

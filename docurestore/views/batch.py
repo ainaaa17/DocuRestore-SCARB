@@ -1,14 +1,18 @@
 
 import time
 import hashlib
+from io import BytesIO
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 from docurestore.config import METHODS
+from docurestore.image_output import (
+    load_full_resolution, tuned_output, image_bytes, as_pil
+)
 
 from docurestore.processing import (
-    load_image,
     analyse_document,
     restore_document
 )
@@ -20,8 +24,6 @@ from docurestore.recommendation import (
 
 from docurestore.export import (
     create_export_filename,
-    export_image,
-    export_multiple_pdf,
     export_csv,
     export_zip
 )
@@ -81,16 +83,16 @@ def process_document(
     strategy,
     priority,
     manual_method,
-    index
+    index,
+    output_colour="Preserve Original Colours",
+    strength=35
 ):
 
     start_time = time.perf_counter()
 
     try:
 
-        image = load_image(
-            uploaded_file.getvalue()
-        )
+        image = load_full_resolution(BytesIO(uploaded_file.getvalue()))
 
         width, height = image.size
 
@@ -137,6 +139,10 @@ def process_document(
             method
         )
 
+        corrected = tuned_output(
+            image, result["corrected"], strength,
+            colour=output_colour == "Preserve Original Colours"
+        )
         elapsed_time = (
             time.perf_counter() - start_time
         )
@@ -148,7 +154,9 @@ def process_document(
             "method": method,
             "reason": reason,
             "original": image,
-            "corrected": result["corrected"],
+            "corrected": corrected,
+            "output_colour": output_colour,
+            "strength": strength,
             "width": result["width"],
             "height": result["height"],
             "resolution": result["resolution"],
@@ -170,6 +178,8 @@ def process_document(
             "reason": "",
             "original": None,
             "corrected": None,
+            "output_colour": output_colour,
+            "strength": strength,
             "width": None,
             "height": None,
             "resolution": "",
@@ -190,7 +200,9 @@ def process_batch(
     uploaded_files,
     strategy,
     priority,
-    manual_method
+    manual_method,
+    output_colour="Preserve Original Colours",
+    strength=35
 ):
 
     results = []
@@ -221,7 +233,9 @@ def process_batch(
             strategy,
             priority,
             manual_method,
-            index
+            index,
+            output_colour,
+            strength
         )
 
         results.append(result)
@@ -271,8 +285,10 @@ def create_batch_report(results):
             "Filename": result["filename"],
             "Status": result["status"],
             "Restoration Method": result["method"],
+            "Output Colour": result.get("output_colour", "Grayscale"),
+            "Restoration Strength (%)": result.get("strength", 100),
             "Resolution": result["resolution"],
-            "Processing Time (s)": (
+            "Base Processing Time (s)": (
                 round(processing_time, 4)
                 if processing_time is not None
                 else None
@@ -402,7 +418,9 @@ def display_preview(successful):
     result = options[selected]
 
     st.caption(
-        f'Applied method: {result["method"]}'
+        f'Applied method: {result["method"]} · '
+        f'{result.get("strength", 100)}% strength · '
+        f'{result.get("output_colour", "Grayscale")}'
     )
 
     c1, c2 = st.columns(2)
@@ -413,7 +431,7 @@ def display_preview(successful):
 
         st.image(
             result["original"],
-            use_container_width=True
+            use_container_width=True, output_format="PNG"
         )
 
     with c2:
@@ -422,13 +440,13 @@ def display_preview(successful):
 
         st.image(
             result["corrected"],
-            use_container_width=True
+            use_container_width=True, output_format="PNG"
         )
 
     c1, c2, c3 = st.columns(3)
 
     c1.metric(
-        "Processing Time",
+        "Base Processing Time",
         f'{result["processing_time"]:.3f} s'
     )
 
@@ -448,15 +466,8 @@ def display_preview(successful):
 
     st.download_button(
         "Download Selected Document",
-        data=export_image(
-            result["corrected"],
-            "PNG"
-        ),
-        file_name=create_export_filename(
-            result["filename"],
-            result["method"],
-            "png"
-        ),
+        data=image_bytes(result["corrected"], "PNG"),
+        file_name=batch_output_filename(result),
         mime="image/png",
         key="batch_single_download"
     )
@@ -475,7 +486,10 @@ def display_preview(successful):
 
         st.session_state["restored_document"] = {
             "filename": result["filename"],
-            "method": result["method"],
+            "method": (
+                f'{result["method"]} · {result.get("strength", 100)}% · '
+                f'{result.get("output_colour", "Grayscale")}'
+            ),
             "image": result["corrected"]
         }
 
@@ -551,7 +565,9 @@ def display_report(results):
     st.caption(
         "Batch processing does not require "
         "ground truth images. RMSE and SSIM "
-        "are therefore not calculated here."
+        "are therefore not calculated here. Base processing time "
+        "and soft mask coverage describe the underlying method; "
+        "total document time includes output adjustment."
     )
 
     return dataframe
@@ -560,6 +576,24 @@ def display_report(results):
 # =========================================================
 # BATCH DOWNLOADS
 # =========================================================
+
+def batch_output_filename(result):
+    base = create_export_filename(result["filename"], result["method"], "png")
+    mode = "colour" if result.get("output_colour") == "Preserve Original Colours" else "grayscale"
+    return f'{Path(base).stem}_{result.get("strength", 100)}pct_{mode}.png'
+
+
+def colour_batch_pdf(images):
+    """Preserve the displayed output in each PDF page."""
+    pages = [as_pil(image).convert("RGB") for image in images]
+    if not pages:
+        raise ValueError("No restored images to export.")
+    buffer = BytesIO()
+    pages[0].save(buffer, format="PDF", save_all=True,
+                  append_images=pages[1:], resolution=150, quality=95,
+                  subsampling=0)
+    return buffer.getvalue()
+
 
 def display_downloads(results, successful):
 
@@ -603,21 +637,14 @@ def display_downloads(results, successful):
 
                 for result in successful:
 
-                    filename = create_export_filename(
-                        result["filename"],
-                        result["method"],
-                        "png"
-                    )
+                    filename = batch_output_filename(result)
 
                     filename = (
                         f'{result["index"]:02d}_'
                         f'{filename}'
                     )
 
-                    image_data = export_image(
-                        result["corrected"],
-                        "PNG"
-                    )
+                    image_data = image_bytes(result["corrected"], "PNG")
 
                     zip_files.append(
                         (filename, image_data)
@@ -632,9 +659,8 @@ def display_downloads(results, successful):
 
                 zip_data = export_zip(zip_files)
 
-                pdf_data = export_multiple_pdf([
-                    result["corrected"]
-                    for result in successful
+                pdf_data = colour_batch_pdf([
+                    result["corrected"] for result in successful
                 ])
 
                 st.session_state.batch_downloads = {
@@ -838,16 +864,22 @@ def render():
             f"{manual_method}."
         )
 
-    settings = (
-        strategy,
-        priority,
-        manual_method
+    output_colour = st.radio(
+        "Output colour",
+        ["Preserve Original Colours", "Grayscale"],
+        horizontal=True, key="batch_output_colour"
     )
+    strength = st.slider(
+        "Restoration Strength", 0, 100, value=35, step=5,
+        key="batch_strength",
+        help="0% keeps the source; 100% applies the full selected correction."
+    )
+    settings = (strategy, priority, manual_method, output_colour, strength)
 
     st.caption(
-        "Documents are processed sequentially "
-        "to reduce memory usage. Restoration "
-        "outputs are grayscale."
+        "The same strength and colour settings apply to every document. "
+        "Documents are processed sequentially. "
+        "Use Restore Document for individual cropping, rotation or Gentle Lighting."
     )
 
     if st.button(
@@ -869,7 +901,9 @@ def render():
             uploaded_files,
             strategy,
             priority,
-            manual_method
+            manual_method,
+            output_colour,
+            strength
         )
 
         st.session_state.batch_results = results

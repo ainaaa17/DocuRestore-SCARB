@@ -23,11 +23,9 @@ def render():
             </div>
 
             <div class="hero-description">
-                An intelligent document restoration
-                platform designed to remove unwanted
-                shadows, preserve graphical content,
-                improve readability and support
-                document digitisation.
+                Prepare, restore and digitise document photographs.
+                Crop or straighten a page, adjust shadow correction,
+                preserve original colours and extract readable text.
             </div>
 
             <br>
@@ -80,9 +78,11 @@ def render():
         feature_card(
             "📄",
             "Document Restoration",
-            "Remove unwanted document shadows "
-            "using four classical image processing "
-            "methods, including the proposed SCARB."
+            "Rotate pages, use manual cropping or automatic "
+            "four-corner cropping with adjustable corners, "
+            "then remove shadows using SCARB or other methods. "
+            "Adjust restoration strength, choose colour or grayscale, "
+            "or use Gentle Lighting correction."
         )
 
         st.button(
@@ -97,9 +97,9 @@ def render():
         feature_card(
             "📚",
             "Batch Processing",
-            "Process multiple document images "
-            "and export restored documents "
-            "through a single workspace."
+            "Restore multiple document images with adjustable strength "
+            "and colour or grayscale output. Export results together. "
+            "Use Document Restoration for individual cropping and rotation."
         )
 
         st.button(
@@ -157,9 +157,9 @@ def render():
         feature_card(
             "📊",
             "Research Benchmark",
-            "Explore experimental comparisons, "
-            "graphical preservation, OCR accuracy "
-            "and ablation study results."
+            "Explore the original research evaluations: "
+            "grayscale restoration, graphical preservation, "
+            "OCR accuracy and ablation studies."
         )
 
         st.button(
@@ -174,9 +174,8 @@ def render():
         feature_card(
             "⚙️",
             "About SCARB",
-            "Understand the proposed algorithm, "
-            "its processing pipeline, "
-            "advantages and limitations."
+            "Understand the proposed SCARB algorithm, "
+            "its processing pipeline, advantages and limitations."
         )
 
         st.button(
@@ -198,7 +197,7 @@ def render():
         col1, col2, col3, col4 = st.columns(4)
 
         col1.metric(
-            "Restoration Methods",
+            "Core Restoration Methods",
             "4"
         )
 
@@ -218,8 +217,10 @@ def render():
         )
 
         st.caption(
-            "Research statistics from the project's "
-            "dataset and experimental evaluations."
+            "Research statistics from the original experimental "
+            "configurations. Cropping, rotation, colour reconstruction, "
+            "adjustable strength and Gentle Lighting are additional "
+            "application features outside these benchmark results."
         )
 
         # ==========================================
@@ -265,8 +266,9 @@ def render():
         st.caption(
             "These percentages represent different "
             "experimental evaluations and baselines. "
-            "They are not guaranteed improvements "
-            "for every uploaded document."
+            "They describe the evaluated grayscale configurations, "
+            "not the additional colour or Gentle Lighting outputs. "
+            "Improvements are not guaranteed for every uploaded document."
         )
 
         st.info(

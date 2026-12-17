@@ -622,8 +622,15 @@ def render_header():
 
     st.info(
         "This workspace displays previously recorded "
-        "experimental results. It does not rerun "
-        "restoration algorithms or use the Gemini API."
+        "experimental results for the original classical restoration "
+        "configurations and grayscale evaluation, including the external "
+        "FSENet comparison. It does not rerun algorithms or use Gemini."
+    )
+
+    st.caption(
+        "Benchmark scope: interactive cropping, rotation, colour reconstruction, "
+        "adjustable restoration strength and Gentle Lighting are additional "
+        "application features. The results below do not evaluate these features."
     )
 
     st.markdown("### What did we find?")
@@ -1828,7 +1835,10 @@ def render_findings():
           text or shadow structures as graphical content.
         - Fixed pixel-based parameters may behave
           differently at other image resolutions.
-        - Restoration and evaluation are grayscale-based.
+        - The benchmark uses the original classical grayscale restoration
+          configurations and grayscale evaluation. The later interactive
+          colour output, cropping, rotation, strength adjustment and Gentle
+          Lighting features were not included in these experiments.
         - Synthetic shadows do not fully represent
           real-world smartphone capture conditions.
         - FSENet comparisons are limited to the
